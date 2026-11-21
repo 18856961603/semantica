@@ -9,8 +9,14 @@
  * Authentication talks to POST /api/auth/login through the shared auth store,
  * which supports both local accounts and LDAP directory accounts.
  *
- * Visual language: same as the COWIN knowledge-base login page (light mint
- * canvas, single soft card, 40px headline, #01c15c primary button).
+ * Visual language mirrors the COWIN knowledge-base login page
+ * (kb.cowintech.local/login), measured at a 1408x741 viewport:
+ *   hero column   x=48 w=472, h1 34px/1.28 w700 #0f1f16, lede 15px/1.9 #5c6b62
+ *   card          520 wide, padding 40/46, radius 12, shadow 0 10px 34px 7%
+ *   card title    27px/1.35 w600 #14201a
+ *   label         16px/20 w500 #26312a, 11px above the field
+ *   input         48 high, radius 8, border #e3e7e3, 15px text
+ *   submit        54 high, radius 6, 17px w500, #01c15c on white
  */
 
 import { useState } from 'react';
@@ -50,7 +56,7 @@ export function LoginPage({ onGuest }: { onGuest?: () => void }) {
       setErrorMessage(result.error || '登录验证失败，请检查账号与密码。');
       return;
     }
-    // Zustand-free store notifies subscribers; App swaps to the workspace view.
+    // The auth store notifies subscribers; App swaps to the workspace view.
     setPassword('');
   }
 
@@ -60,7 +66,13 @@ export function LoginPage({ onGuest }: { onGuest?: () => void }) {
 
       <header className="cowin-login__bar">
         <div className="cowin-login__brand">
-          <img src="/favicon.png" alt="COWIN" width={30} height={30} />
+          <img
+            className="cowin-login__logo"
+            src="/cowin-logo.png"
+            alt="COWIN"
+            width={55}
+            height={30}
+          />
           <span className="cowin-login__brand-sub">知识图谱 · 本体治理</span>
         </div>
       </header>
@@ -68,13 +80,13 @@ export function LoginPage({ onGuest }: { onGuest?: () => void }) {
       <main className="cowin-login__main">
         <section className="cowin-login__hero">
           <h1 className="cowin-login__title">
-            像生命系统一样
+            知识连成网，
             <br />
-            驾驭<span>知识网络。</span>
+            <span>判断有依据。</span>
           </h1>
           <p className="cowin-login__lede">
-            COWIN 将高密度知识图谱转化为可导航的指挥中心 ——
-            发现、推理、溯源、距离智能与决策上下文，尽在一个界面。
+            将散落的文档与数据织成可推理的知识图谱 ——
+            发现、推理、溯源与治理，尽在同一张图上。
           </p>
           <ul className="cowin-login__points">
             <li>多工作区隔离</li>
@@ -157,11 +169,7 @@ export function LoginPage({ onGuest }: { onGuest?: () => void }) {
               </div>
             </div>
 
-            <button
-              className="cowin-login__submit"
-              type="submit"
-              disabled={isLoading}
-            >
+            <button className="cowin-login__submit" type="submit" disabled={isLoading}>
               {isLoading ? (
                 <>
                   <Loader2 size={16} className="animate-spin" />
@@ -171,14 +179,14 @@ export function LoginPage({ onGuest }: { onGuest?: () => void }) {
                 '登录'
               )}
             </button>
-
-            {onGuest && (
-              <button type="button" className="cowin-login__guest" onClick={onGuest}>
-                先只看不登录（访客只读）
-                <ArrowRight size={13} />
-              </button>
-            )}
           </form>
+
+          {onGuest && (
+            <button type="button" className="cowin-login__guest" onClick={onGuest}>
+              先只看不登录（访客只读）
+              <ArrowRight size={13} />
+            </button>
+          )}
         </section>
       </main>
     </div>
@@ -193,7 +201,8 @@ const LOGIN_STYLES = `
   flex-direction: column;
   overflow: auto;
   color: #1f2d24;
-  font-family: inherit;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   background:
     radial-gradient(62% 78% at 4% 62%, #eaf7f0 0%, rgba(234, 247, 240, 0) 68%),
     radial-gradient(46% 58% at 40% 112%, #f0f9f4 0%, rgba(240, 249, 244, 0) 74%),
@@ -206,10 +215,12 @@ const LOGIN_STYLES = `
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 30px 34px 0 52px;
+  padding: 35px 34px 0 52px;
 }
-.cowin-login__brand { display: flex; align-items: center; gap: 10px; }
-.cowin-login__brand img { display: block; border-radius: 4px; }
+.cowin-login__brand { display: flex; align-items: center; gap: 11px; }
+/* Same rendered size as the KB login page: 55 x 30 CSS px from a 143 x 78
+   source asset (2.6x, proportional). */
+.cowin-login__logo { display: block; width: 55px; height: 30px; }
 .cowin-login__brand-sub {
   font-size: 15px;
   font-weight: 600;
@@ -227,13 +238,13 @@ const LOGIN_STYLES = `
   align-items: flex-start;
   justify-content: space-between;
   gap: 48px;
-  padding: 111px 187px 56px 52px;
+  padding: 93px 72px 56px 48px;
   box-sizing: border-box;
 }
-.cowin-login__hero { padding-top: 2px; }
+.cowin-login__hero { flex: 0 1 472px; min-width: 0; }
 .cowin-login__title {
   margin: 0;
-  font-size: clamp(30px, 2.9vw, 40px);
+  font-size: 34px;
   line-height: 1.28;
   font-weight: 700;
   letter-spacing: 0.4px;
@@ -242,7 +253,7 @@ const LOGIN_STYLES = `
 .cowin-login__title span { color: #01a04e; }
 .cowin-login__lede {
   margin: 26px 0 0;
-  max-width: 34em;
+  max-width: 472px;
   font-size: 15px;
   line-height: 1.9;
   color: #5c6b62;
@@ -256,32 +267,34 @@ const LOGIN_STYLES = `
   padding: 0;
 }
 .cowin-login__points li {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
-  color: #3d6b53;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid #e2efe7;
+  color: #4b5a50;
+  background: #f4fbf7;
+  border: 1px solid #e4efe8;
   border-radius: 999px;
-  padding: 7px 15px;
+  padding: 7px 14px;
 }
 
 /* ---------- card ---------- */
 .cowin-login__card-wrap {
   flex: 0 0 auto;
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 6px;
 }
 .cowin-login__card {
-  width: 476px;
+  width: 520px;
   background: #ffffff;
   border: none;
   border-radius: 12px;
   box-shadow: 0 10px 34px rgba(17, 47, 30, 0.07);
-  padding: 36px 40px 40px;
+  padding: 40px 46px 44px;
   box-sizing: border-box;
 }
 .cowin-login__card-title {
-  margin: 0 0 34px;
+  margin: 0 0 46px;
   text-align: center;
   font-size: 27px;
   line-height: 1.35;
@@ -290,11 +303,11 @@ const LOGIN_STYLES = `
 }
 
 /* ---------- fields ---------- */
-.cowin-login__field { margin-bottom: 32px; }
+.cowin-login__field { margin-bottom: 38px; }
 .cowin-login__field--source { margin-bottom: 25px; }
 .cowin-login__label {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
   font-size: 16px;
   font-weight: 500;
   line-height: 20px;
@@ -406,8 +419,8 @@ const LOGIN_STYLES = `
 .cowin-login__submit:disabled { background: #8fdbb4; cursor: not-allowed; }
 
 .cowin-login__guest {
-  width: 100%;
-  margin-top: 16px;
+  margin-top: 18px;
+  align-self: center;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -423,17 +436,18 @@ const LOGIN_STYLES = `
 .cowin-login__guest:hover { color: #019a4b; }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1500px) {
-  .cowin-login__main { padding: 88px 72px 56px 48px; }
-  .cowin-login__card { width: 452px; }
+@media (max-width: 1320px) {
+  .cowin-login__main { padding: 72px 48px 48px; gap: 32px; }
+  .cowin-login__card { width: 460px; padding: 34px 36px 38px; }
+  .cowin-login__card-title { margin-bottom: 38px; }
 }
 @media (max-width: 1100px) {
   .cowin-login__main {
-    padding: 64px 40px 48px;
+    padding: 56px 40px 48px;
     justify-content: center;
   }
   .cowin-login__hero { display: none; }
-  .cowin-login__card-wrap { justify-content: center; }
+  .cowin-login__card-wrap { align-items: center; margin-top: 0; }
 }
 @media (max-width: 560px) {
   .cowin-login__bar { padding: 20px 20px 0; }

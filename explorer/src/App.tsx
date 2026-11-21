@@ -1640,13 +1640,13 @@ function WelcomeScreen({
             </div>
 
             <h1 className="landing-title">
-              像生命系统一样<br />
-              驾驭<span>知识网络。</span>
+              知识连成网，<br />
+              <span>判断有依据。</span>
             </h1>
             <p className="landing-subtitle">
-              COWIN 将高密度知识图谱转化为可导航的指挥中心 ——
-              发现、推理、溯源、距离智能与决策上下文，
-              尽在一个界面。
+              将散落的文档与数据织成可推理的知识图谱 ——
+              发现、推理、溯源与治理，
+              尽在同一张图上。
             </p>
 
             <div className="landing-cta-row">
