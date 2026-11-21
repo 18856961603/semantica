@@ -1,0 +1,11 @@
+# 本地环境覆盖项（不属于上游仓库，git 里会显示为未跟踪文件）
+# 用途：把 SEMANTICA_ADMIN_USERS 传进容器——docker-compose.yml 的
+# environment 白名单里没有这个变量，只写 .env 是传不进去的。
+#
+# 注意：一旦用 -f 显式指定 compose 文件，本文件不会被自动加载。
+# 构建时需要：docker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.build.yml up -d --build
+services:
+  explorer:
+    environment:
+      # 逗号分隔的 LDAP 用户名列表，登录时自动获得 semantica 全局管理员
+      SEMANTICA_ADMIN_USERS: ${SEMANTICA_ADMIN_USERS:-admin}

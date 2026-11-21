@@ -27,7 +27,7 @@ services:
       falkordb:
         condition: service_started
     ports:
-      - "8000:8000"
+      - "10083:8000"
     volumes:
       - semantica_data:/data
     networks:

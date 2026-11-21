@@ -127,3 +127,8 @@ demo_out/
 # Worktrees
 .worktrees/
 semantica_auth.db
+
+# Local analysis artifacts (screenshots, CDP probe scripts)
+.scratch/login-page/
+.scratch/logo-compare/
+.scratch/kb-study/
